@@ -239,6 +239,8 @@ const PORTAL = {
       desc:'Sistema Mantenimiento EM para reportar fallas de equipos y herramientas.', url:'https://maxim-fishing.com/Reportes' },
     { nombre:'Plataforma de gestión',      area:'talento',       icono:'usuarios',
       desc:'Solicitudes de anticipos, permisos de ausentismo y tickets, en una sola plataforma.', url:'https://gestion.maxim-fishing.com/login' },
+    { nombre:'Siesa',                      area:'talento',       icono:'usuarios', nota:'Con tu usuario de Siesa',
+      desc:'Sistema Siesa de Talento humano. Ingresas con tu usuario y clave de Siesa.', url:'https://maximag.siesacloud.com:9129/AuthAG/LoginFormAG?IdCia=1&NroConexion=1' },
     { nombre:'EduMaxim',                   area:'formacion',     icono:'formacion',
       desc:'Sistema de evaluación de Maxim: presenta aquí tus evaluaciones.', url:'https://edumaxim-v2.maximfishing.com/login' },
     { nombre:'Gestión TI',                 area:'sistemas',      icono:'sistemas',
@@ -254,7 +256,8 @@ const PORTAL = {
   formatos: [
     { codigo:'MF-F-QHSE-012', nombre:'Investigación de incidentes',              area:'qhse', url:'' },
     { codigo:'MF-F-QHSE-013', nombre:'Lección aprendida',                        area:'qhse', url:'' },
-    { codigo:'MF-F-QHSE-136', nombre:'Lista de verificación (auditoría a proveedores)', area:'qaqc', url:'' }
+    { codigo:'MF-F-QHSE-136', nombre:'Lista de verificación (auditoría a proveedores)', area:'qaqc', url:'' },
+    { codigo:'',              nombre:'Solicitud de vacaciones',                  area:'talento', url:'' }
   ]
 };
 </script>
@@ -331,7 +334,7 @@ function contactNote(c, i){
 function formatNote(f, i){
   const url = safeUrl(f.url);
   const body = `${glare}
-    <div class="note-top"><div class="note-ico">${ico('formatos')}</div><div><span class="code">${esc(f.codigo)}</span><h3>${esc(f.nombre)}</h3></div></div>
+    <div class="note-top"><div class="note-ico">${ico('formatos')}</div><div>${f.codigo ? `<span class="code">${esc(f.codigo)}</span>` : ''}<h3>${esc(f.nombre)}</h3></div></div>
     <p>Formato controlado de Maxim, versión vigente.</p>
     <div class="note-foot">${url ? `<span class="go">Descargar ${ico('bajar')}</span>` : '<span class="tag pend">Archivo pendiente</span>'}</div>`;
   return url
