@@ -139,6 +139,37 @@ body.started .hero > *,body.started .jump{opacity:1;transform:none;transition:op
 .empty{margin:40px auto;max-width:520px;text-align:center;padding:24px;border-radius:18px;background:rgba(17,19,24,.65);border:1px dashed rgba(255,255,255,.25);color:#e2dbd2}
 footer{margin-top:70px;text-align:center;color:#a9a197;font-size:13px}
 
+/* ======================= FORMULARIO (solicitud de vacaciones) ======================= */
+.note.form-note{cursor:pointer;font:inherit;text-align:left;border:0;width:100%}
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:start center;padding:18px;background:rgba(10,11,14,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);perspective:1400px;overflow-y:auto}
+.modal[hidden]{display:none}
+.sheet{position:relative;width:min(640px,100%);margin:auto;padding:40px 30px 26px;color:var(--ink);background:linear-gradient(160deg,var(--paper),var(--paper2));border-radius:6px;transform-style:preserve-3d;
+  box-shadow:0 1px 0 #e3dbcf,0 2px 0 #d9cfbf,0 3px 0 #cfc4b2,0 4px 0 #c5b9a6,0 30px 60px rgba(0,0,0,.6),0 0 90px rgba(255,107,0,.25);animation:sheetIn .7s cubic-bezier(.2,.9,.2,1) both}
+@keyframes sheetIn{from{opacity:0;transform:translateZ(-300px) translateY(60px) rotateX(40deg)}}
+.sheet::before{content:"";position:absolute;top:-14px;left:50%;width:120px;height:28px;transform:translateX(-50%) rotate(-2deg);background:rgba(255,107,0,.86);box-shadow:0 2px 5px rgba(0,0,0,.3);clip-path:polygon(3% 0,97% 4%,100% 50%,96% 100%,2% 96%,0 50%)}
+.sheet h2{margin:0 0 6px;font-size:clamp(22px,3.4vw,28px);font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.sheet .lead{margin:0 0 18px;color:#3d434d;font-size:15px}
+.sheet fieldset{border:0;margin:0 0 14px;padding:0}
+.sheet legend{font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#b84d00;margin-bottom:8px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.fgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#2b3038}
+.fld.full{grid-column:1/-1}
+.fld input{font:inherit;font-size:15px;font-weight:500;color:var(--ink);padding:10px 12px;min-height:44px;border-radius:10px;border:1px solid #d7d0c4;background:#fff;color-scheme:light}
+.fld input:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,107,0,.22)}
+.fld input[aria-invalid="true"]{border-color:#c62828;box-shadow:0 0 0 3px rgba(198,40,40,.15)}
+.ferr{min-height:20px;margin:2px 0 10px;color:#b71c1c;font-size:14px;font-weight:600}
+.fprivacy{display:flex;gap:9px;align-items:flex-start;margin:0 0 16px;padding:10px 12px;border-radius:10px;background:#fff6ee;border:1px dashed #e0b27a;color:#5b3a12;font-size:13px}
+.fprivacy svg.i{color:var(--orange);margin-top:1px}
+.factions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.factions .accept{width:auto;flex:1 1 240px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.ghost{min-height:46px;padding:0 16px;border-radius:12px;border:1px solid #cfc6b8;background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.ghost:hover{border-color:var(--orange)}
+.xbtn{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:#4a505a;font-size:26px;line-height:1;cursor:pointer}
+.xbtn:hover{background:rgba(0,0,0,.06)}
+@media(max-width:600px){.sheet{padding:36px 18px 20px}.fgrid,.fgrid.three{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+
 @media(max-width:600px){
   .wrap{padding:0 16px 54px}
   .hero{min-height:auto;padding:40px 0 16px}
@@ -195,6 +226,53 @@ footer{margin-top:70px;text-align:center;color:#a9a197;font-size:13px}
   <nav class="jump" id="jump" aria-label="Ir a un grupo"></nav>
   <main id="groups"></main>
   <footer>Maxim Fishing Solutions Provide S.A.S. · Portal de aplicativos</footer>
+</div>
+
+<!-- ======================= FORMULARIO: SOLICITUD DE VACACIONES ======================= -->
+<div class="modal" id="vac" role="dialog" aria-modal="true" aria-labelledby="vac-title" hidden>
+  <form class="sheet" id="vac-form" novalidate>
+    <button class="xbtn" type="button" data-close aria-label="Cerrar">&times;</button>
+    <h2 id="vac-title">Solicitud de vacaciones</h2>
+    <p class="lead">Llena tus datos y descarga el Word con el formato de Talento humano, listo para imprimir y firmar.</p>
+    <fieldset>
+      <legend>Solicitud</legend>
+      <div class="fgrid">
+        <label class="fld">Fecha de la solicitud<input type="date" name="FECHA" required></label>
+        <span></span>
+        <label class="fld">Periodo desde<input type="date" name="P_DESDE" required></label>
+        <label class="fld">Periodo hasta<input type="date" name="P_HASTA" required></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Fechas de las vacaciones</legend>
+      <div class="fgrid three">
+        <label class="fld">Fecha de inicio<input type="date" name="INICIO" required></label>
+        <label class="fld">Fecha de fin<input type="date" name="FIN" required></label>
+        <label class="fld">Reinicio de labores<input type="date" name="REINICIO" required></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Cómo las tomas (días)</legend>
+      <div class="fgrid">
+        <label class="fld">En tiempo<input type="number" name="TIEMPO" min="0" max="120" step="1" inputmode="numeric" required></label>
+        <label class="fld">En dinero<input type="number" name="DINERO" min="0" max="120" step="1" inputmode="numeric" value="0" required></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>El solicitante</legend>
+      <div class="fgrid">
+        <label class="fld full">Nombre completo<input type="text" name="NOMBRE" autocomplete="name" maxlength="80" required></label>
+        <label class="fld">Cédula (C.C.)<input type="text" name="CC" inputmode="numeric" maxlength="20" required></label>
+        <label class="fld">Cargo<input type="text" name="CARGO" maxlength="80" required></label>
+      </div>
+    </fieldset>
+    <p class="ferr" id="vac-err" role="alert"></p>
+    <p class="fprivacy"><span data-ico="check2"></span><span>Tus datos no se guardan ni se envían a ningún lado: el Word se arma en tu propio equipo. La parte de la empresa y las firmas quedan en blanco.</span></p>
+    <div class="factions">
+      <button class="accept" type="submit"><span data-ico="bajar"></span>Descargar Word diligenciado</button>
+      <button class="ghost" type="button" id="vac-blank">Descargar en blanco</button>
+    </div>
+  </form>
 </div>
 
 <script>
@@ -257,7 +335,8 @@ const PORTAL = {
     { codigo:'MF-F-QHSE-012', nombre:'Investigación de incidentes',              area:'qhse', url:'' },
     { codigo:'MF-F-QHSE-013', nombre:'Lección aprendida',                        area:'qhse', url:'' },
     { codigo:'MF-F-QHSE-136', nombre:'Lista de verificación (auditoría a proveedores)', area:'qaqc', url:'' },
-    { codigo:'',              nombre:'Solicitud de vacaciones',                  area:'talento', url:'' }
+    { codigo:'',              nombre:'Solicitud de vacaciones',                  area:'talento', url:'', formulario:'vacaciones', plantilla:'solicitud-vacaciones.docx',
+      desc:'Llénala aquí y descarga el Word ya diligenciado, listo para firmar.' }
   ]
 };
 </script>
@@ -310,6 +389,123 @@ if (!still) {
   }).join('');
 }
 
+/* ---------- Formularios que arman un Word en el navegador ----------
+   La plantilla .docx (sin comprimir) trae marcas {{CAMPO}} que se reemplazan
+   con lo que escribe la persona. Nada se guarda ni se envía. */
+const FORMS = { vacaciones: { modal:'#vac', archivo:'Solicitud de vacaciones' } };
+const tplFor = id => (formatos.find(f => f.formulario === id) || {}).plantilla;
+const pad = n => String(n).padStart(2, '0');
+const fmtDate = v => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; };
+const xmlEsc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function readZip(buf){
+  const v = new DataView(buf), u8 = new Uint8Array(buf), dec = new TextDecoder();
+  let e = buf.byteLength - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('zip');
+  const n = v.getUint16(e + 10, true); let p = v.getUint32(e + 16, true); const out = [];
+  for (let k = 0; k < n; k++) {
+    if (v.getUint32(p, true) !== 0x02014b50) throw new Error('zip');
+    const method = v.getUint16(p + 10, true), size = v.getUint32(p + 20, true);
+    const nl = v.getUint16(p + 28, true), xl = v.getUint16(p + 30, true), cl = v.getUint16(p + 32, true), off = v.getUint32(p + 42, true);
+    if (method !== 0) throw new Error('comprimido');
+    const name = dec.decode(u8.subarray(p + 46, p + 46 + nl));
+    const start = off + 30 + v.getUint16(off + 26, true) + v.getUint16(off + 28, true);
+    out.push({ name, data: u8.slice(start, start + size) });
+    p += 46 + nl + xl + cl;
+  }
+  return out;
+}
+function writeZip(files){
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  const d = new Date(), time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), date = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  for (const f of files) {
+    const nm = enc.encode(f.name), crc = crc32(f.data), len = f.data.length;
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+    h.setUint16(10, time, true); h.setUint16(12, date, true); h.setUint32(14, crc, true); h.setUint32(18, len, true); h.setUint32(22, len, true);
+    h.setUint16(26, nm.length, true); h.setUint16(28, 0, true);
+    parts.push(new Uint8Array(h.buffer), nm, f.data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true);
+    c.setUint16(12, time, true); c.setUint16(14, date, true); c.setUint32(16, crc, true); c.setUint32(20, len, true); c.setUint32(24, len, true);
+    c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+    central.push(new Uint8Array(c.buffer), nm);
+    off += 30 + nm.length + len;
+  }
+  const csize = central.reduce((a, b) => a + b.length, 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+  end.setUint32(12, csize, true); end.setUint32(16, off, true);
+  return new Blob([...parts, ...central, new Uint8Array(end.buffer)], { type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+}
+async function fillDocx(tpl, values){
+  const res = await fetch(tpl, { cache:'no-cache' });
+  if (!res.ok) throw new Error('plantilla');
+  const files = readZip(await res.arrayBuffer());
+  const doc = files.find(f => f.name === 'word/document.xml');
+  let xml = new TextDecoder().decode(doc.data);
+  xml = xml.replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => xmlEsc(values[k] ?? ''));
+  doc.data = new TextEncoder().encode(xml);
+  return writeZip(files);
+}
+function saveBlob(blob, name){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+/* Modal de vacaciones */
+const vac = $('#vac'), vf = $('#vac-form'), verr = $('#vac-err');
+let lastFocus = null;
+function openForm(id){
+  const f = FORMS[id]; if (!f) return;
+  lastFocus = document.activeElement;
+  const t = new Date(); if (!vf.FECHA.value) vf.FECHA.value = `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
+  verr.textContent = ''; vac.hidden = false; document.body.classList.add('locked');
+  setTimeout(() => vf.P_DESDE.focus(), 60);
+}
+function closeForm(){ vac.hidden = true; document.body.classList.remove('locked'); if (lastFocus) lastFocus.focus({ preventScroll:true }); }
+vac.addEventListener('click', e => { if (e.target === vac || e.target.closest('[data-close]')) closeForm(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !vac.hidden) closeForm(); });
+function checkVac(){
+  vf.querySelectorAll('input').forEach(i => i.removeAttribute('aria-invalid'));
+  const bad = [...vf.querySelectorAll('input')].find(i => !i.value.trim() || !i.checkValidity());
+  if (bad) { bad.setAttribute('aria-invalid', 'true'); bad.focus(); return `Falta o no es válido: ${bad.parentElement.firstChild.textContent.trim()}.`; }
+  const v = n => vf[n].value;
+  const rules = [
+    [v('P_HASTA') < v('P_DESDE'), 'P_HASTA', 'El periodo "hasta" no puede ser antes del periodo "desde".'],
+    [v('FIN') < v('INICIO'), 'FIN', 'La fecha de fin no puede ser antes de la fecha de inicio.'],
+    [v('REINICIO') <= v('FIN'), 'REINICIO', 'El reinicio de labores debe ser después de la fecha de fin.'],
+    [+v('TIEMPO') + +v('DINERO') <= 0, 'TIEMPO', 'Indica al menos un día en tiempo o en dinero.']
+  ];
+  const r = rules.find(x => x[0]);
+  if (r) { vf[r[1]].setAttribute('aria-invalid', 'true'); vf[r[1]].focus(); return r[2]; }
+  return '';
+}
+const busy = (on) => vf.querySelectorAll('button').forEach(b => b.disabled = on);
+vf.addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = checkVac(); verr.textContent = msg; if (msg) return;
+  const val = n => vf[n].value.trim();
+  const values = { FECHA:fmtDate(val('FECHA')), P_DESDE:fmtDate(val('P_DESDE')), P_HASTA:fmtDate(val('P_HASTA')), INICIO:fmtDate(val('INICIO')),
+    FIN:fmtDate(val('FIN')), REINICIO:fmtDate(val('REINICIO')), TIEMPO:String(+val('TIEMPO')), DINERO:String(+val('DINERO')),
+    NOMBRE:val('NOMBRE').replace(/\s+/g, ' '), CC:val('CC'), CARGO:val('CARGO') };
+  busy(true);
+  try {
+    const blob = await fillDocx(tplFor('vacaciones'), values);
+    const who = values.NOMBRE.replace(/[\\/:*?"<>|]+/g, '').slice(0, 60);
+    saveBlob(blob, `${FORMS.vacaciones.archivo} - ${who}.docx`);
+    verr.textContent = '';
+  } catch (err) { verr.textContent = 'No pude armar el Word en este navegador. Prueba con "Descargar en blanco" y llénalo a mano.'; }
+  busy(false);
+});
+$('#vac-blank').addEventListener('click', async () => {
+  const line = '______________', values = { FECHA:line, P_DESDE:line, P_HASTA:line, INICIO:line, FIN:line, REINICIO:line, TIEMPO:'_____', DINERO:'_____', NOMBRE:'', CC:'', CARGO:'' };
+  busy(true);
+  try { saveBlob(await fillDocx(tplFor('vacaciones'), values), `${FORMS.vacaciones.archivo}.docx`); verr.textContent = ''; }
+  catch (err) { verr.textContent = 'No pude descargar el formato. Revisa tu conexión e inténtalo de nuevo.'; }
+  busy(false);
+});
+
 /* ---------- Notas ---------- */
 const glare = '<span class="glare"></span>';
 function appNote(a, i){
@@ -333,10 +529,12 @@ function contactNote(c, i){
 }
 function formatNote(f, i){
   const url = safeUrl(f.url);
+  const form = f.formulario && FORMS[f.formulario];
   const body = `${glare}
     <div class="note-top"><div class="note-ico">${ico('formatos')}</div><div>${f.codigo ? `<span class="code">${esc(f.codigo)}</span>` : ''}<h3>${esc(f.nombre)}</h3></div></div>
-    <p>Formato controlado de Maxim, versión vigente.</p>
-    <div class="note-foot">${url ? `<span class="go">Descargar ${ico('bajar')}</span>` : '<span class="tag pend">Archivo pendiente</span>'}</div>`;
+    <p>${esc(f.desc || 'Formato controlado de Maxim, versión vigente.')}</p>
+    <div class="note-foot">${form ? `<span class="go">Llenar y descargar ${ico('bajar')}</span>` : url ? `<span class="go">Descargar ${ico('bajar')}</span>` : '<span class="tag pend">Archivo pendiente</span>'}</div>`;
+  if (form) return `<button type="button" class="note live form-note" style="--i:${i}" data-form="${esc(f.formulario)}">${body}</button>`;
   return url
     ? `<a class="note live" style="--i:${i}" href="${esc(url)}" target="_blank" rel="noopener">${body}</a>`
     : `<div class="note pending" style="--i:${i}">${body}</div>`;
@@ -349,7 +547,7 @@ function build(q){
     ...aplicativos.filter(x => x.area === a.id && hit(x.nombre, x.desc, x.nota, a.nombre)).map(x => ['app', x]),
     ...contactos.filter(x => x.area === a.id && hit(x.titulo, x.desc, x.persona, x.correo, a.nombre)).map(x => ['contact', x])
   ]}));
-  const fmts = formatos.filter(f => hit(f.codigo, f.nombre, 'formatos'));
+  const fmts = formatos.filter(f => hit(f.codigo, f.nombre, f.desc, 'formatos', f.formulario));
   if (fmts.length) groups.push({ id:'formatos', nombre:'Formatos comunes', desc:'Documentos controlados para descargar', icono:'formatos', notes:fmts.map(f => ['format', f]) });
   /* QA/QC va de último, incluso después de Formatos */
   groups.sort((a, b) => (a.id === 'qaqc') - (b.id === 'qaqc'));
@@ -406,6 +604,7 @@ groupsEl.addEventListener('pointerout', e => {
   const n = e.target.closest('.note'); if (n && !n.contains(e.relatedTarget)) ['--rx','--ry'].forEach(p => n.style.removeProperty(p));
 });
 groupsEl.addEventListener('click', e => {
+  const fb = e.target.closest('[data-form]'); if (fb) { openForm(fb.dataset.form); return; }
   const c = e.target.closest('[data-copy]'); if (!c) return;
   e.preventDefault();
   const label = c.querySelector('span');
